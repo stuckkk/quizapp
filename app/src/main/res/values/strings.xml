@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">QuizApp</string>
+    <string name="action_settings">Settings</string>
+    <!-- Strings used for fragments for navigation -->
+
+    <string name="first_quiz">First Quiz</string>
+    <string name="hello_world">Hello World!</string>
+</resources>
