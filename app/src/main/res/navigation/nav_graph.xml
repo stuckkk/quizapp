@@ -10,4 +10,9 @@
         android:name="de.fhac.quizapp.FirstQuiz"
         android:label="@string/first_quiz"
         tools:layout="@layout/first_quiz" />
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="de.fhac.quizapp.QuizFragment"
+        android:label="Quiz"
+        tools:layout="@layout/fragment_quiz" />
 </navigation>
