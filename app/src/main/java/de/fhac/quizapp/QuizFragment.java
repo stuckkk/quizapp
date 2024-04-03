@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -14,6 +15,7 @@ import androidx.navigation.Navigation;
 import java.util.ArrayList;
 
 import de.fhac.quizapp.logic.quiz.Antwort;
+import de.fhac.quizapp.logic.quiz.Freitextfrage;
 import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
 import de.fhac.quizapp.logic.quiz.Question;
 import de.fhac.quizapp.logic.quiz.YesNoQuestion;
@@ -58,6 +60,7 @@ public class QuizFragment extends Fragment {
                 new Antwort("Christian Lindner", false),
                 new Antwort("Helene Fischer", false)
         }, getContext()));
+        this.questions.add(new Freitextfrage("Was ist Herr Mathieu", "Bundeskanzler", getContext()));
     }
 
     @SuppressLint("ResourceAsColor")
@@ -85,16 +88,16 @@ public class QuizFragment extends Fragment {
         textFragestellung.setText(question.getFragestellung());
 
         LinearLayout layout = view.findViewById(R.id.antwortenContainer);
-
         question.getViews().forEach(button -> {
-            button.setOnClickListener(clickedView -> {
-                if (question.validiereAntwort(clickedView))
-                    richtigeAntworten++;
-
-                loadNextQuestion(view);
-            });
-
             layout.addView(button);
+            if(button instanceof Button){
+                button.setOnClickListener(clickedView -> {
+                    if (question.validiereAntwort(clickedView))
+                        richtigeAntworten++;
+
+                    loadNextQuestion(view);
+                });
+            }
         });
     }
 
