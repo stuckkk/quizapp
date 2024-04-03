@@ -9,6 +9,7 @@
     <string name="fragestellung">Frage</string>
     <string name="ja">JA</string>
     <string name="nein">NEIN</string>
+    <string name="fertig">Fertig</string>
 
     <!-- Result-Fragment Strings -->
     <string name="ergebnis">Ergebnis: %d/%d</string>

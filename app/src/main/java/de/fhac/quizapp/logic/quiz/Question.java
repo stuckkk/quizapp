@@ -2,7 +2,7 @@ package de.fhac.quizapp.logic.quiz;
 
 import android.view.View;
 
-import java.util.stream.Stream;
+import java.util.List;
 
 public abstract class Question {
     protected String fragestellung;
@@ -15,7 +15,7 @@ public abstract class Question {
         return this.fragestellung;
     }
 
-    public abstract Stream<View> getViews();
+    public abstract List<View> getViews();
 
     public abstract boolean validiereAntwort(View view);
 }

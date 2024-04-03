@@ -4,10 +4,9 @@ import android.content.Context;
 import android.view.View;
 import android.widget.Button;
 
-import androidx.appcompat.content.res.AppCompatResources;
-
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.stream.Stream;
+import java.util.List;
 
 import de.fhac.quizapp.R;
 
@@ -27,8 +26,8 @@ public class MultipleChoiceQuestion extends Question{
     }
 
     @Override
-    public Stream<View> getViews() {
-        return mapping.keySet().stream();
+    public List<View> getViews() {
+        return new ArrayList<>(mapping.keySet());
     }
 
     @Override
