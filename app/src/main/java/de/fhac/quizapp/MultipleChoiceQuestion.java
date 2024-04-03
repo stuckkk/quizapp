@@ -21,13 +21,17 @@ public class MultipleChoiceQuestion extends Question{
     }
 
     @Override
-    protected Stream<View> getViews() {
+    public Stream<View> getViews() {
         return mapping.keySet().stream();
     }
 
     @Override
-    protected boolean validiereAntwort(View view) {
+    public boolean validiereAntwort(View view) {
         Antwort antwort = this.mapping.get(view);
-        return antwort != null && antwort.istKorrekt();
+
+        if (antwort == null)
+            return false;
+
+        return antwort.istKorrekt();
     }
 }
