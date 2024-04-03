@@ -10,6 +10,7 @@
     <string name="ja">JA</string>
     <string name="nein">NEIN</string>
     <string name="fertig">Fertig</string>
+    <string name="anzeige_sekunden">Noch %d Sekunden!</string>
 
     <!-- Result-Fragment Strings -->
     <string name="title">Quiz</string>
