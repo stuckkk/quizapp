@@ -11,11 +11,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link MenuFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class MenuFragment extends Fragment {
 
 
@@ -38,7 +33,6 @@ public class MenuFragment extends Fragment {
     public void onResume() {
 
         super.onResume();
-        Log.i("MyLog", "First Quiz Resume");
 
         Button myButton = getView().findViewById(R.id.button2);
 
