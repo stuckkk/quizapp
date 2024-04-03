@@ -9,6 +9,8 @@
     <string name="nein">NEIN</string>
     <string name="starten">Starten</string>
     <string name="menu">Menü</string>
+    <string name="ergebnis">Ergebnis: %d/%d</string>
+    <string name="prozente">%f%%%nder Fragen richtig beantwortet!</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

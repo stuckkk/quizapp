@@ -15,4 +15,6 @@ public abstract class Question {
     public String getFragestellung(){
         return this.fragestellung;
     }
+
+    protected abstract boolean validiereAntwort(View view);
 }

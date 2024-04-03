@@ -25,7 +25,9 @@ public class MultipleChoiceQuestion extends Question{
         return mapping.keySet().stream();
     }
 
-    public Antwort getAntwortVonButton(Button b){
-        return this.mapping.get(b);
+    @Override
+    protected boolean validiereAntwort(View view) {
+        Antwort antwort = this.mapping.get(view);
+        return antwort != null && antwort.istKorrekt();
     }
 }
