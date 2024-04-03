@@ -12,6 +12,9 @@ import androidx.fragment.app.Fragment;
 
 import java.util.ArrayList;
 
+import de.fhac.quizapp.logic.quiz.Question;
+import de.fhac.quizapp.logic.quiz.YesNoQuestion;
+
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link QuizFragment#newInstance} factory method to
@@ -73,6 +76,8 @@ public class QuizFragment extends Fragment {
         textFragestellung.setText(question.getFragestellung());
 
         LinearLayout layout = view.findViewById(R.id.antwortenContainer);
+
+
         question.getViews().forEach(button -> {
             // TODO: Button konfigurieren
 

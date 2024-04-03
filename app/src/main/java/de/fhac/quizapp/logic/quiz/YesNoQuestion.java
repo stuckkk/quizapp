@@ -1,6 +1,8 @@
-package de.fhac.quizapp;
+package de.fhac.quizapp.logic.quiz;
 
 import android.content.Context;
+
+import de.fhac.quizapp.R;
 
 public class YesNoQuestion extends MultipleChoiceQuestion{
 

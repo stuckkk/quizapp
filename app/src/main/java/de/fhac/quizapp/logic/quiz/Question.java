@@ -1,4 +1,4 @@
-package de.fhac.quizapp;
+package de.fhac.quizapp.logic.quiz;
 
 import android.view.View;
 
