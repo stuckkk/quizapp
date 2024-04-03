@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
 
@@ -93,7 +94,7 @@ public class QuizFragment extends Fragment {
     }
 
     private void showResults(View view) {
-        // TODO: Ergebnisse anzeigen
+        Navigation.findNavController(view).navigate(R.id.action_quizFragment_to_resultFragment);
     }
 
     private void clearView(View view) {
