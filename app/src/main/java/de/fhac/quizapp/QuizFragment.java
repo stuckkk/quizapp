@@ -26,7 +26,6 @@ import de.fhac.quizapp.logic.quiz.YesNoQuestion;
  * create an instance of this fragment.
  */
 public class QuizFragment extends Fragment {
-
     private final ArrayList<Question> questions;
 
     private int index;
@@ -69,6 +68,11 @@ public class QuizFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
+
+        String quizName = getArguments().getString("Quiz-Name", "Quiz");
+        TextView titleView = view.findViewById(R.id.quiz_title);
+
+        titleView.setText(quizName);
 
         loadNextQuestion(view);
 
