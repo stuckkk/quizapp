@@ -9,6 +9,8 @@ import androidx.appcompat.content.res.AppCompatResources;
 import java.util.HashMap;
 import java.util.stream.Stream;
 
+import de.fhac.quizapp.R;
+
 public class MultipleChoiceQuestion extends Question{
     protected final HashMap<View, Antwort> mapping;
 
