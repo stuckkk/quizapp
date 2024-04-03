@@ -14,7 +14,7 @@ import de.fhac.quizapp.R;
 public class MultipleChoiceQuestion extends Question{
     protected final HashMap<View, Antwort> mapping;
 
-    protected MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) {
+    public MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) {
         super(fragestellung);
         Button temp;
         mapping = new HashMap<>();

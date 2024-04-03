@@ -12,6 +12,6 @@
 
     <!-- Result-Fragment Strings -->
     <string name="ergebnis">Ergebnis: %d/%d</string>
-    <string name="prozente">%f%%%nder Fragen richtig beantwortet!</string>
+    <string name="prozente">%.2f%%\nder Fragen richtig\nbeantwortet!</string>
     <string name="menu">Menü</string>
 </resources>
