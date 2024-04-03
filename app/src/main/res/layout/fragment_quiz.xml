@@ -10,9 +10,12 @@
     <!-- TODO: Update blank fragment layout -->
     <TextView
         android:id="@+id/fragestellungText"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/fragestellung"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:text="Wie heißt der Kanzler von Deutschland?"
+        android:textAlignment="center"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -24,12 +27,12 @@
         android:id="@+id/antwortenContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="40dp"
         android:layout_marginTop="24dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginEnd="40dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fragestellungText"/>
+        app:layout_constraintTop_toBottomOf="@+id/fragestellungText" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

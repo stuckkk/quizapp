@@ -13,6 +13,8 @@ import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
 
+import de.fhac.quizapp.logic.quiz.Antwort;
+import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
 import de.fhac.quizapp.logic.quiz.Question;
 import de.fhac.quizapp.logic.quiz.YesNoQuestion;
 
@@ -50,6 +52,12 @@ public class QuizFragment extends Fragment {
 
         this.questions.add(new YesNoQuestion("Ist das eine Frage?", true, getContext()));
         this.questions.add(new YesNoQuestion("Ist der Himmel grün?", false, getContext()));
+        this.questions.add(new MultipleChoiceQuestion("Wie heißt der Kanzler von Deutschland?", new Antwort[] {
+                new Antwort("Olaf Scholz", true),
+                new Antwort("Moritz Mathieu", true),
+                new Antwort("Christian Lindner", false),
+                new Antwort("Helene Fischer", false)
+        }, getContext()));
     }
 
     @SuppressLint("ResourceAsColor")
@@ -78,10 +86,7 @@ public class QuizFragment extends Fragment {
 
         LinearLayout layout = view.findViewById(R.id.antwortenContainer);
 
-
         question.getViews().forEach(button -> {
-            // TODO: Button konfigurieren
-
             button.setOnClickListener(clickedView -> {
                 if (question.validiereAntwort(clickedView))
                     richtigeAntworten++;
@@ -94,7 +99,11 @@ public class QuizFragment extends Fragment {
     }
 
     private void showResults(View view) {
-        Navigation.findNavController(view).navigate(R.id.action_quizFragment_to_resultFragment);
+        Bundle argumente = new Bundle();
+        argumente.putInt("richtigeAntworten", this.richtigeAntworten);
+        argumente.putInt("anzahlFragen", this.questions.size());
+
+        Navigation.findNavController(view).navigate(R.id.action_quizFragment_to_resultFragment, argumente);
     }
 
     private void clearView(View view) {
