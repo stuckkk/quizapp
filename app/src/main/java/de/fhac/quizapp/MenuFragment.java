@@ -3,6 +3,7 @@ package de.fhac.quizapp;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
 import android.util.Log;
@@ -21,13 +22,11 @@ public class MenuFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
         return inflater.inflate(R.layout.fragment_menu, container, false);
     }
     public void onResume() {
@@ -39,7 +38,8 @@ public class MenuFragment extends Fragment {
         myButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_quizFragment);
+                NavController navC = Navigation.findNavController(v);
+                navC.navigate(R.id.action_menuFragment_to_quizFragment);
             }
         });
     }
