@@ -39,6 +39,7 @@ public class MenuFragment extends Fragment {
         myButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Log.i("hehehahahah","Ich will nicht mehr");
                 Navigation.findNavController(v).navigate(R.id.action_menuFragment_to_quizFragment);
                 //getSupportFragmentManager().popBackStack();
             }

@@ -21,7 +21,7 @@ public class MultipleChoiceQuestion extends Question{
         for (Antwort antwort : antworten) {
             temp = new Button(context);
             temp.setText(antwort.getText());
-            temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.btn_selector));
+           // temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.btn_selector));
             this.mapping.put(temp, antwort);
         }
     }
