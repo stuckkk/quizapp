@@ -3,20 +3,18 @@ package de.fhac.quizapp;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 
 public class ResultFragment extends Fragment {
-
-
     public ResultFragment() {
         // Required empty public constructor
     }
-
-
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -27,6 +25,21 @@ public class ResultFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_result, container, false);
+        View view = inflater.inflate(R.layout.fragment_result, container, false);
+
+        view.findViewById(R.id.button_menu).setOnClickListener(button -> {
+            Navigation.findNavController(view).navigate(R.id.action_resultFragment_to_menuFragment);
+        });
+
+        TextView textAbsolut = view.findViewById(R.id.result_absolute);
+        TextView textRelativ = view.findViewById(R.id.result_relative);
+
+        final int richtigeAntworten = getArguments().getInt("richtigeAntworten", 0);
+        final int anzahlFragen = getArguments().getInt("anzahlFragen", 0);
+
+        textAbsolut.setText(getString(R.string.ergebnis, richtigeAntworten, anzahlFragen));
+        textRelativ.setText(getString(R.string.prozente, 100. * richtigeAntworten / anzahlFragen));
+
+        return view;
     }
 }
