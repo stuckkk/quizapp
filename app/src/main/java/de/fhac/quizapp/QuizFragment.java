@@ -21,8 +21,14 @@ public class QuizFragment extends Fragment {
 
     private final ArrayList<Question> questions;
 
+    private int index;
+
+    private int richtigeAntworten;
+
     public QuizFragment() {
         this.questions = new ArrayList<>();
+        this.index = 0;
+        this.richtigeAntworten = 0;
     }
 
     /**
@@ -37,6 +43,9 @@ public class QuizFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        this.questions.add(new YesNoQuestion("Ist das eine Frage?", true, getContext()));
+        this.questions.add(new YesNoQuestion("Ist der Himmel grün?", false, getContext()));
     }
 
     @SuppressLint("ResourceAsColor")
@@ -46,20 +55,54 @@ public class QuizFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
 
-        Question question = new YesNoQuestion("Ist das eine Frage?", true);
+        loadNextQuestion(view);
+
+        return view;
+    }
+
+    private void loadNextQuestion(View view) {
+        clearView(view);
+        Question question = getCurrentQuestion();
+
+        if (question == null) {
+            showResults(view);
+            return;
+        }
 
         TextView textFragestellung = view.findViewById(R.id.fragestellungText);
         textFragestellung.setText(question.getFragestellung());
 
         LinearLayout layout = view.findViewById(R.id.antwortenContainer);
-        question.getViews(getContext()).forEach(button -> {
+        question.getViews().forEach(button -> {
             // TODO: Button konfigurieren
-            button.setBackgroundColor(R.color.buttonColor);
-            button.setTextColor(R.color.buttonFontColor);
+
+            button.setOnClickListener(clickedView -> {
+                if (question.validiereAntwort(clickedView))
+                    richtigeAntworten++;
+
+                loadNextQuestion(view);
+            });
 
             layout.addView(button);
         });
+    }
 
-        return view;
+    private void showResults(View view) {
+        // TODO: Ergebnisse anzeigen
+    }
+
+    private void clearView(View view) {
+        TextView textFragestellung = view.findViewById(R.id.fragestellungText);
+        textFragestellung.setText(null);
+
+        LinearLayout layout = view.findViewById(R.id.antwortenContainer);
+        layout.removeAllViews();
+    }
+
+    private Question getCurrentQuestion() {
+        if (index == this.questions.size())
+            return null;
+
+        return this.questions.get(index++);
     }
 }
