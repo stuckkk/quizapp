@@ -52,7 +52,7 @@ public class QuizFragment extends Fragment {
         textFragestellung.setText(question.getFragestellung());
 
         LinearLayout layout = view.findViewById(R.id.antwortenContainer);
-        question.getButtons(getContext()).forEach(button -> {
+        question.getViews(getContext()).forEach(button -> {
             // TODO: Button konfigurieren
             button.setBackgroundColor(R.color.buttonColor);
             button.setTextColor(R.color.buttonFontColor);

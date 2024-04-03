@@ -1,29 +1,28 @@
 package de.fhac.quizapp;
 
 import android.content.Context;
+import android.view.View;
 import android.widget.Button;
 
 import java.util.HashMap;
 import java.util.stream.Stream;
 
 public class MultipleChoiceQuestion extends Question{
-    private final HashMap<Button, Antwort> mapping;
-    private final Button [] buttons;
+    protected final HashMap<View, Antwort> mapping;
     protected MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) {
         super(fragestellung);
-        this.buttons = new Button[antworten.length];
-        this.antworten = antworten;
+        Button temp;
         mapping = new HashMap<>();
-        for(int i = 0; i < antworten.length; i++){
-            buttons[i] = new Button(context);
-            buttons[i].setText(antworten[i].getText());
-            this.mapping.put(buttons[i], antworten[i]);
+        for (Antwort antwort : antworten) {
+            temp = new Button(context);
+            temp.setText(antwort.getText());
+            this.mapping.put(temp, antwort);
         }
     }
 
     @Override
-    protected Stream<Button> getButtons(Context context) {
-        return Stream.of(buttons);
+    protected Stream<View> getViews() {
+        return mapping.keySet().stream();
     }
 
     public Antwort getAntwortVonButton(Button b){
