@@ -4,11 +4,14 @@ import android.content.Context;
 import android.view.View;
 import android.widget.Button;
 
+import androidx.appcompat.content.res.AppCompatResources;
+
 import java.util.HashMap;
 import java.util.stream.Stream;
 
 public class MultipleChoiceQuestion extends Question{
     protected final HashMap<View, Antwort> mapping;
+
     protected MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) {
         super(fragestellung);
         Button temp;
@@ -16,6 +19,7 @@ public class MultipleChoiceQuestion extends Question{
         for (Antwort antwort : antworten) {
             temp = new Button(context);
             temp.setText(antwort.getText());
+            temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.btn_selector));
             this.mapping.put(temp, antwort);
         }
     }

@@ -4,4 +4,9 @@
         <item name="backgroundTint">@color/buttonColor</item>
         <item name="android:textColor">@color/buttonFontColor</item>
     </style>
+    <style name="PrimaryColoredButton" parent="Base.Widget.AppCompat.Button.Colored">
+        <item name="colorButtonNormal">@color/buttonColor</item>
+        <item name="colorControlHighlight">@color/black</item>
+    </style>
 </resources>
+
