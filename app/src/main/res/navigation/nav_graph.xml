@@ -13,6 +13,10 @@
         <action
             android:id="@+id/action_quizFragment_to_resultFragment"
             app:destination="@id/resultFragment" />
+        <argument
+            android:name="Quiz-Name"
+            app:argType="string"
+            android:defaultValue="Quiz" />
     </fragment>
     <fragment
         android:id="@+id/menuFragment"
