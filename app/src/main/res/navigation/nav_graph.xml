@@ -25,6 +25,9 @@
         <action
             android:id="@+id/action_menuFragment_to_quizListFragment"
             app:destination="@id/quizListFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_createQuizFragement"
+            app:destination="@id/createQuizFragement" />
     </fragment>
     <fragment
         android:id="@+id/resultFragment"

@@ -9,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -70,6 +71,8 @@ public class FrageErstellen extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_frage_erstellen, container, false);
 
+        LinearLayout quizListe = view.findViewById(R.id.fragenListe);
+
         view.findViewById(R.id.freitextfrage).setOnClickListener(button -> {
             PopupWindow popup = createPopupWindow("Freitext");
             View content = popup.getContentView();
@@ -89,6 +92,11 @@ public class FrageErstellen extends Fragment {
                             antwort.getText().toString()
                     ));
 
+                    TextView frage = new TextView(getContext());
+                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Freitext"));
+                    frage.setTextSize(12);
+
+                    quizListe.addView(frage);
                     popup.dismiss();
                 }
             });
@@ -117,6 +125,12 @@ public class FrageErstellen extends Fragment {
                                     new AntwortDto("Nein", !checkBox.isChecked())
                             )
                     ));
+
+                    TextView frage = new TextView(getContext());
+                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Ja/Nein"));
+                    frage.setTextSize(12);
+
+                    quizListe.addView(frage);
 
                     popup.dismiss();
                 }
@@ -150,6 +164,11 @@ public class FrageErstellen extends Fragment {
                             Double.parseDouble(toleranz.getText().toString())
                     ));
 
+                    TextView frage = new TextView(getContext());
+                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Schätzung"));
+                    frage.setTextSize(12);
+
+                    quizListe.addView(frage);
                     popup.dismiss();
                 }
             });
@@ -182,6 +201,11 @@ public class FrageErstellen extends Fragment {
                             Double.parseDouble(toleranz.getText().toString())
                     ));
 
+                    TextView frage = new TextView(getContext());
+                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Multiple-Choice"));
+                    frage.setTextSize(12);
+
+                    quizListe.addView(frage);
                     popup.dismiss();
                 }
             });

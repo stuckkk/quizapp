@@ -46,5 +46,9 @@ public class MenuFragment extends Fragment {
         getView().findViewById(R.id.button5).setOnClickListener(button -> {
             Navigation.findNavController(getView()).navigate(R.id.action_menuFragment_to_quizListFragment);
         });
+
+        getView().findViewById(R.id.hinzufuegen).setOnClickListener(button -> {
+            Navigation.findNavController(getView()).navigate(R.id.action_menuFragment_to_createQuizFragement);
+        });
     }
 }
