@@ -13,10 +13,6 @@
         <action
             android:id="@+id/action_quizFragment_to_resultFragment"
             app:destination="@id/resultFragment" />
-        <argument
-            android:name="Quiz-Name"
-            app:argType="string"
-            android:defaultValue="Quiz" />
     </fragment>
     <fragment
         android:id="@+id/menuFragment"
@@ -26,6 +22,9 @@
         <action
             android:id="@+id/action_menuFragment_to_quizFragment"
             app:destination="@id/quizFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_quizListFragment"
+            app:destination="@id/quizListFragment" />
     </fragment>
     <fragment
         android:id="@+id/resultFragment"
@@ -35,5 +34,14 @@
         <action
             android:id="@+id/action_resultFragment_to_menuFragment"
             app:destination="@id/menuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/quizListFragment"
+        android:name="de.fhac.quizapp.QuizListFragment"
+        android:label="fragment_quiz_list"
+        tools:layout="@layout/fragment_quiz_list" >
+        <action
+            android:id="@+id/action_quizListFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
     </fragment>
 </navigation>
