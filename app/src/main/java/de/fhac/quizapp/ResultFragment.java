@@ -60,6 +60,9 @@ public class ResultFragment extends Fragment {
                 String rightAnswer = key.getRichtigeAntworten().toString();
                 detail.setText(String.format(getContext().getString(R.string.detailsF), key.getFragestellung(), value, rightAnswer.substring(1,rightAnswer.length()-1)));
             }
+            detail.setTextColor(getContext().getColor(R.color.black));
+            detail.setTextSize(20);
+            detail.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             LinearLayout layout = view.findViewById(R.id.Resultdetails);
             layout.addView(detail);
         }
