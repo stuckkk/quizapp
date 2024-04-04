@@ -24,4 +24,11 @@
 
     <!-- QuizList-Fragment Strings -->
     <string name="quizList">Quiz Liste</string>
+    <string name="jaNeinFrage">Ja-Nein-Frage</string>
+    <string name="multipleChoiceQuestion">Multiple-Choice-Question</string>
+    <string name="freitextfrage">Freitextfrage</string>
+    <string name="schaetzfrage">Schätzfrage</string>
+    <string name="fragenErstellen">Fragen Erstellen und zum Quiz hinzufügen</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

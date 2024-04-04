@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/frameLayout3"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".FrageErstellen">
+
+    <TextView
+        android:id="@+id/fragenErstellen"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="62dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="88dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:text="@string/fragenErstellen"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/fertig"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/fragenErstellen">
+
+        <Button
+            android:id="@+id/freitextfrage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/freitextfrage" />
+
+        <Button
+            android:id="@+id/MCQ"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/multipleChoiceQuestion" />
+
+        <Button
+            android:id="@+id/jaNeinFrage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/jaNeinFrage" />
+
+        <Button
+            android:id="@+id/schaetzfrage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/schaetzfrage" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/fertig"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="162dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="162dp"
+        android:text="@string/fertig"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
