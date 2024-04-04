@@ -49,7 +49,7 @@
     </fragment>
     <fragment
         android:id="@+id/frageErstellen"
-        android:name="de.fhac.quizapp.FrageErstellen"
+        android:name="de.fhac.quizapp.FrageErstellenFragment"
         android:label="fragment_frage_erstellen"
         tools:layout="@layout/fragment_frage_erstellen" >
         <argument

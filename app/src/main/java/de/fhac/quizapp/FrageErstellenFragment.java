@@ -23,16 +23,16 @@ import de.fhac.quizapp.logic.persistence.*;
 
 /**
  * A simple {@link Fragment} subclass.
- * Use the {@link FrageErstellen#newInstance} factory method to
+ * Use the {@link FrageErstellenFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class FrageErstellen extends Fragment {
+public class FrageErstellenFragment extends Fragment {
     private Quiz quiz;
 
     private PopupWindow popup;
     private LinearLayout questionListe;
 
-    public FrageErstellen() {
+    public FrageErstellenFragment() {
     }
 
     /**
@@ -40,8 +40,8 @@ public class FrageErstellen extends Fragment {
      * this fragment using the provided parameters.
      * @return A new instance of fragment FrageErstellen.
      */
-    public static FrageErstellen newInstance() {
-        return new FrageErstellen();
+    public static FrageErstellenFragment newInstance() {
+        return new FrageErstellenFragment();
     }
 
     @Override
