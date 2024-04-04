@@ -3,14 +3,11 @@ package de.fhac.quizapp.logic.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSetter;
 
-import java.util.ArrayList;
+import java.io.Serializable;
 import java.util.List;
 
-import de.fhac.quizapp.logic.quiz.Question;
-
-public class Quiz {
+public class Quiz implements Serializable {
     private String name;
     private List<QuestionDto> questions;
 
