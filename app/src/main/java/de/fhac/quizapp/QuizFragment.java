@@ -2,6 +2,7 @@ package de.fhac.quizapp;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,6 +33,9 @@ public class QuizFragment extends Fragment {
     private int index;
 
     private int richtigeAntworten;
+    private static final int TIMER_MILLIS = 10_000;
+    private static final int TIMER_INTERVAL_MILLIS = 1_000;
+    private CountDownTimer timer;
 
 
     public QuizFragment() {
@@ -72,6 +76,21 @@ public class QuizFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
 
+         this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
+            TextView textView;
+            @Override
+            public void onTick(long millisUntilFinished) {
+                textView = view.findViewById(R.id.anzeigeTimer);
+                textView.setText(String.valueOf(millisUntilFinished / 1000));
+            }
+
+            @Override
+            public void onFinish() {
+                loadNextQuestion(view);
+            }
+        };
+
+
         String quizName = getArguments().getString("Quiz-Name", "Quiz");
         TextView titleView = view.findViewById(R.id.quiz_title);
 
@@ -82,6 +101,7 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadNextQuestion(View view) {
+        timer.cancel();
         clearView(view);
         Question question = getCurrentQuestion();
 
@@ -89,6 +109,7 @@ public class QuizFragment extends Fragment {
             showResults(view);
             return;
         }
+        timer.start();
 
         TextView textFragestellung = view.findViewById(R.id.fragestellungText);
         textFragestellung.setText(question.getFragestellung());
