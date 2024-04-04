@@ -1,6 +1,6 @@
 package de.fhac.quizapp;
 
-import android.annotation.SuppressLint;
+
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.LayoutInflater;
@@ -92,7 +92,6 @@ public class QuizFragment extends Fragment {
         this.questions = questions;
     }
 
-    @SuppressLint("ResourceAsColor")
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
