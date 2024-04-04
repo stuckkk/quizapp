@@ -6,7 +6,6 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,18 +32,13 @@ public class MenuFragment extends Fragment {
 
         super.onResume();
 
-        Button myButton = getView().findViewById(R.id.play);
+        Button myButton = requireView().findViewById(R.id.play);
 
-        myButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                NavController navC = Navigation.findNavController(v);
-                navC.navigate(R.id.action_menuFragment_to_quizFragment);
-            }
+        myButton.setOnClickListener(v -> {
+            NavController navC = Navigation.findNavController(v);
+            navC.navigate(R.id.action_menuFragment_to_quizFragment);
         });
 
-        getView().findViewById(R.id.button5).setOnClickListener(button -> {
-            Navigation.findNavController(getView()).navigate(R.id.action_menuFragment_to_quizListFragment);
-        });
+        requireView().findViewById(R.id.button5).setOnClickListener(button -> Navigation.findNavController(requireView()).navigate(R.id.action_menuFragment_to_quizListFragment));
     }
 }

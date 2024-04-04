@@ -16,25 +16,11 @@ import java.util.List;
 import de.fhac.quizapp.logic.persistence.Quiz;
 import de.fhac.quizapp.logic.persistence.QuizLoader;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link QuizListFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+
 public class QuizListFragment extends Fragment {
     private List<Quiz> quizList;
 
     public QuizListFragment() {
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @return A new instance of fragment quizListFragment.
-     */
-    public static QuizListFragment newInstance() {
-        return new QuizListFragment();
     }
 
     @Override

@@ -32,10 +32,6 @@ public class ResultFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        if(getArguments() == null){
-            throw new IllegalArgumentException("Arguments sind null.");
-        }
-
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_result, container, false);
 
@@ -44,6 +40,7 @@ public class ResultFragment extends Fragment {
         TextView textAbsolut = view.findViewById(R.id.result_absolute);
         TextView textRelativ = view.findViewById(R.id.result_relative);
 
+        assert getArguments() != null;
         final int richtigeAntworten = getArguments().getInt("richtigeAntworten", 0);
         final int anzahlFragen = getArguments().getInt("anzahlFragen", 0);
 
@@ -52,6 +49,7 @@ public class ResultFragment extends Fragment {
 
         HashMap<Question, String> selects = (HashMap<Question, String>) getArguments().getSerializable("gotRight", HashMap.class);
 
+        assert selects != null;
         for(Map.Entry<Question, String> entry : selects.entrySet()) {
             Question key = entry.getKey();
             String value = entry.getValue();

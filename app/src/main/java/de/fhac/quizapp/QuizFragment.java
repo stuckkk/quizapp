@@ -15,7 +15,6 @@ import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
@@ -24,7 +23,6 @@ import de.fhac.quizapp.logic.persistence.FreitextDto;
 import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
 import de.fhac.quizapp.logic.persistence.QuestionDto;
 import de.fhac.quizapp.logic.persistence.Quiz;
-import de.fhac.quizapp.logic.persistence.QuizLoader;
 import de.fhac.quizapp.logic.persistence.SchaetzfrageDto;
 import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
@@ -33,11 +31,7 @@ import de.fhac.quizapp.logic.quiz.Question;
 import de.fhac.quizapp.logic.quiz.Schaetzfrage;
 import de.fhac.quizapp.logic.quiz.YesNoQuestion;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link QuizFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+
 public class QuizFragment extends Fragment {
 
     private String name;
@@ -50,7 +44,7 @@ public class QuizFragment extends Fragment {
     private static final int TIMER_INTERVAL_MILLIS = 1_000;
     private CountDownTimer timer;
 
-    private HashMap<Question,String> gotRight;
+    private final HashMap<Question,String> gotRight;
 
 
     public QuizFragment() {
@@ -61,14 +55,6 @@ public class QuizFragment extends Fragment {
         this.gotRight = new HashMap<>();
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     * @return A new instance of fragment QuizFragment.
-     */
-    public static QuizFragment newInstance() {
-        return new QuizFragment();
-    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -81,9 +67,14 @@ public class QuizFragment extends Fragment {
         else
             quiz = getArguments().getSerializable("Quiz", Quiz.class);
 
-        List<Question> questions = convertQuestionsFromDto(quiz.getQuestions());
+        List<Question> questions = null;
+        if (quiz != null) {
+            questions = convertQuestionsFromDto(quiz.getQuestions());
+        }
 
-        this.name = quiz.getName();
+        if (quiz != null) {
+            this.name = quiz.getName();
+        }
         this.questions = questions;
     }
 
@@ -218,7 +209,7 @@ public class QuizFragment extends Fragment {
                             schaetzfrageDto.getFragestellung(),
                             schaetzfrageDto.getLoesung(),
                             schaetzfrageDto.getToleranz(),
-                            getContext()
+                            requireContext()
                     ));
                     break;
             }
