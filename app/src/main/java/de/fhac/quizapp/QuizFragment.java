@@ -14,8 +14,14 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.HashMap;
 
+import de.fhac.quizapp.logic.persistence.QuestionDto;
+import de.fhac.quizapp.logic.persistence.Quiz;
+import de.fhac.quizapp.logic.persistence.QuizLoader;
 import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
 import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
@@ -102,6 +108,7 @@ public class QuizFragment extends Fragment {
         titleView.setText(quizName);
 
         loadNextQuestion(view);
+
         return view;
     }
 
