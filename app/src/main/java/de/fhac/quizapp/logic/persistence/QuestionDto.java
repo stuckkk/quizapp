@@ -9,20 +9,17 @@ import java.util.List;
 
 import de.fhac.quizapp.logic.quiz.Antwort;
 
-public class QuestionDto {
+public abstract class QuestionDto {
     private String type;
     private String fragestellung;
-    private List<Antwort> antworten;
 
     @JsonCreator
     public QuestionDto(
             @JsonProperty("type") String type,
-            @JsonProperty("question") String fragestellung,
-            @JsonProperty("answers") List<Antwort> antworten)
+            @JsonProperty("question") String fragestellung)
     {
         this.type = type;
         this.fragestellung = fragestellung;
-        this.antworten = antworten;
     }
 
     @JsonGetter("type")
@@ -35,8 +32,4 @@ public class QuestionDto {
         return this.fragestellung;
     }
 
-    @JsonGetter("answers")
-    public List<Antwort> getAntworten() {
-        return this.antworten;
-    }
 }
