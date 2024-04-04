@@ -18,5 +18,6 @@
     <string name="ergebnis">Ergebnis: %d/%d</string>
     <string name="prozente">%.2f%%\nder Fragen richtig\nbeantwortet!</string>
     <string name="menu">Menü</string>
-    <string name="details">%s : %s</string>
+    <string name="detailsT">%s : %s</string>
+    <string name="detailsF">%s : %s | Richtig ist: %s</string>
 </resources>
