@@ -8,7 +8,13 @@ import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import de.fhac.quizapp.logic.quiz.Question;
 
 
 public class ResultFragment extends Fragment {
@@ -39,6 +45,34 @@ public class ResultFragment extends Fragment {
 
         textAbsolut.setText(getString(R.string.ergebnis, richtigeAntworten, anzahlFragen));
         textRelativ.setText(getString(R.string.prozente, 100. * richtigeAntworten / anzahlFragen));
+
+
+        HashMap<Question, String> selects = (HashMap)getArguments().getSerializable("gotRight");
+
+        for(Map.Entry<Question, String> entry : selects.entrySet()) {
+            Question key = entry.getKey();
+            String value = entry.getValue();
+
+            TextView detail= new TextView(getContext());
+            detail.setText(String.format(getContext().getString(R.string.details),key.getFragestellung(),value));
+            LinearLayout layout = view.findViewById(R.id.Resultdetails);
+            layout.addView(detail);
+        }
+
+        /*
+        HashMap gotRight = null;
+        if (getArguments().getSerializable("gotRight") instanceof HashMap){
+            gotRight = (HashMap)getArguments().getSerializable("gotRight");
+        }
+
+        assert gotRight != null;
+        for (Map.Entry<Question,String> entry: gotRight.entrySet()) {
+
+            TextView question1 = new TextView(getContext());
+            question1.setText("String");
+        }
+
+         */
 
         return view;
     }
