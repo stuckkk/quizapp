@@ -97,7 +97,7 @@ public class QuizFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
 
-        TextView titleView = view.findViewById(R.id.fragestellungText);
+        TextView titleView = view.findViewById(R.id.quiz_title);
         titleView.setText(this.name);
         for (int i = 0; i < questions.size();i++){
             this.gotRight.put(questions.get(i),"Falsch");
