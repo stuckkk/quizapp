@@ -8,7 +8,7 @@
     tools:context=".FrageErstellen">
 
     <TextView
-        android:id="@+id/fragenErstellen"
+        android:id="@+id/fragenErstellenText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="62dp"
@@ -36,7 +36,7 @@
         app:layout_constraintBottom_toTopOf="@+id/fertig"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fragenErstellen">
+        app:layout_constraintTop_toBottomOf="@+id/fragenErstellenText">
 
         <Button
             android:id="@+id/freitextfrage"

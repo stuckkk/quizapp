@@ -2,6 +2,7 @@ package de.fhac.quizapp;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
@@ -29,14 +30,16 @@ public class ResultFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        if(getArguments() == null){
+            throw new IllegalArgumentException("Arguments sind null.");
+        }
+
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_result, container, false);
 
-        view.findViewById(R.id.button_menu).setOnClickListener(button -> {
-            Navigation.findNavController(view).navigate(R.id.action_resultFragment_to_menuFragment);
-        });
+        view.findViewById(R.id.button_menu).setOnClickListener(button ->Navigation.findNavController(view).navigate(R.id.action_resultFragment_to_menuFragment));
 
         TextView textAbsolut = view.findViewById(R.id.result_absolute);
         TextView textRelativ = view.findViewById(R.id.result_relative);
@@ -47,7 +50,7 @@ public class ResultFragment extends Fragment {
         textAbsolut.setText(getString(R.string.ergebnis, richtigeAntworten, anzahlFragen));
         textRelativ.setText(getString(R.string.prozente, 100. * richtigeAntworten / anzahlFragen));
 
-        HashMap<Question, String> selects = (HashMap)getArguments().getSerializable("gotRight");
+        HashMap<Question, String> selects = (HashMap<Question, String>) getArguments().getSerializable("gotRight", HashMap.class);
 
         for(Map.Entry<Question, String> entry : selects.entrySet()) {
             Question key = entry.getKey();
@@ -55,12 +58,12 @@ public class ResultFragment extends Fragment {
 
             TextView detail= new TextView(getContext());
             if (Objects.equals(value, "Richtig")){
-                detail.setText(String.format(getContext().getString(R.string.detailsT),key.getFragestellung(),value));
+                detail.setText(String.format(requireContext().getString(R.string.detailsT),key.getFragestellung(),value));
             } else {
                 String rightAnswer = key.getRichtigeAntworten().toString();
-                detail.setText(String.format(getContext().getString(R.string.detailsF), key.getFragestellung(), value, rightAnswer.substring(1,rightAnswer.length()-1)));
+                detail.setText(String.format(requireContext().getString(R.string.detailsF), key.getFragestellung(), value, rightAnswer.substring(1,rightAnswer.length()-1)));
             }
-            detail.setTextColor(getContext().getColor(R.color.black));
+            detail.setTextColor(requireContext().getColor(R.color.black));
             detail.setTextSize(20);
             detail.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             LinearLayout layout = view.findViewById(R.id.Resultdetails);
