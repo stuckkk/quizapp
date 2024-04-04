@@ -19,6 +19,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.HashMap;
 
+import de.fhac.quizapp.logic.persistence.AntwortDto;
+import de.fhac.quizapp.logic.persistence.FreitextDto;
+import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
 import de.fhac.quizapp.logic.persistence.QuestionDto;
 import de.fhac.quizapp.logic.persistence.Quiz;
 import de.fhac.quizapp.logic.persistence.QuizLoader;
@@ -35,7 +38,9 @@ import de.fhac.quizapp.logic.quiz.YesNoQuestion;
  * create an instance of this fragment.
  */
 public class QuizFragment extends Fragment {
-    private final ArrayList<Question> questions;
+
+    private String name;
+    private List<Question> questions;
 
     private int index;
 
@@ -49,6 +54,7 @@ public class QuizFragment extends Fragment {
 
 
     public QuizFragment() {
+        this.name = "";
         this.questions = new ArrayList<>();
         this.index = 0;
         this.richtigeAntworten = 0;
@@ -68,16 +74,15 @@ public class QuizFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        this.questions.add(new YesNoQuestion("Ist das eine Frage?", true, getContext()));
-        this.questions.add(new YesNoQuestion("Ist der Himmel grün?", false, getContext()));
-        this.questions.add(new MultipleChoiceQuestion("Wie heißt der Kanzler von Deutschland?", new Antwort[] {
-                new Antwort("Olaf Scholz", true),
-                new Antwort("Moritz Mathieu", true),
-                new Antwort("Christian Lindner", false),
-                new Antwort("Helene Fischer", false)
-        }, getContext()));
-        this.questions.add(new Freitextfrage("Was ist Herr Mathieu", "Bundeskanzler", getContext()));
-        this.questions.add(new Schaetzfrage("Wie viele Einwohner hat DE?", 83_000_000., .1, getContext()));
+        Quiz quiz = getArguments().getSerializable("Quiz", Quiz.class);
+
+        if (quiz == null)
+            quiz = QuizFragment.getStandardQuiz();
+
+        List<Question> questions = convertQuestionsFromDto(quiz.getQuestions());
+
+        this.name = quiz.getName();
+        this.questions = questions;
     }
 
     @SuppressLint("ResourceAsColor")
@@ -86,6 +91,9 @@ public class QuizFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
+
+        TextView titleView = view.findViewById(R.id.quiz_title);
+        titleView.setText(this.name);
 
          this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
             TextView textView;
@@ -167,5 +175,64 @@ public class QuizFragment extends Fragment {
             return null;
 
         return this.questions.get(index++);
+    }
+
+    private List<Question> convertQuestionsFromDto(List<QuestionDto> questionDtoList) {
+        final ArrayList<Question> questionList = new ArrayList<>();
+
+        questionDtoList.forEach(questionDto -> {
+            MultipleChoiceDto multipleChoiceDto;
+            FreitextDto freitextDto;
+
+            switch (questionDto.getType()) {
+                case "yes-no":
+                     multipleChoiceDto = (MultipleChoiceDto) questionDto;
+                     questionList.add(new YesNoQuestion(
+                             multipleChoiceDto.getFragestellung(),
+                             multipleChoiceDto.getAntworten().stream()
+                                     .filter(antwortDto -> antwortDto.getText().equals("Ja"))
+                                     .findFirst()
+                                     .get()
+                                     .istKorrekt(),
+                             getContext()
+                     ));
+                     break;
+                case "multiple-choice":
+                    multipleChoiceDto = (MultipleChoiceDto) questionDto;
+                    questionList.add(new MultipleChoiceQuestion(
+                            multipleChoiceDto.getFragestellung(),
+                            multipleChoiceDto.getAntworten().stream()
+                                    .map(antwortDto -> new Antwort(antwortDto.getText(), antwortDto.istKorrekt()))
+                                    .toArray(Antwort[]::new),
+                            getContext()
+                    ));
+                    break;
+                case "freitext":
+                    freitextDto = (FreitextDto) questionDto;
+                    questionList.add(new Freitextfrage(
+                            freitextDto.getFragestellung(),
+                            freitextDto.getLoesung(),
+                            getContext()
+                    ));
+                    break;
+            }
+        });
+
+        return questionList;
+    }
+
+    public static Quiz getStandardQuiz() {
+        ArrayList<QuestionDto> questions = new ArrayList<>();
+        questions.add(new MultipleChoiceDto("yes-no", "Ist das eine Frage?", Arrays.asList(new AntwortDto("Ja", true), new AntwortDto("Nein", false))));
+        questions.add(new MultipleChoiceDto("yes-no", "Ist der Himmel grün?", Arrays.asList(new AntwortDto("Ja", false), new AntwortDto("Nein", true))));
+        questions.add(new MultipleChoiceDto("multiple-choice", "Wie heißt der Kanzler von Deutschland?", Arrays.asList(
+                new AntwortDto("Olaf Scholz", true),
+                new AntwortDto("Moritz Mathieu", true),
+                new AntwortDto("Christian Lindner", false),
+                new AntwortDto("Helene Fischer", false)
+        )));
+        questions.add(new FreitextDto("freitext", "Was ist Herr Mathieu", "Bundeskanzler"));
+
+        return new Quiz("Standard Quiz", questions);
     }
 }

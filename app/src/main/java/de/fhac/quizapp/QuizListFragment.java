@@ -55,19 +55,8 @@ public class QuizListFragment extends Fragment {
 
         this.quizLoader = new QuizLoader(getContext());
 
-        ArrayList<QuestionDto> questions = new ArrayList<>();
-        questions.add(new MultipleChoiceDto("yes-no", "Ist das eine Frage?", Arrays.asList(new AntwortDto("Ja", true), new AntwortDto("Nein", false))));
-        questions.add(new MultipleChoiceDto("yes-no", "Ist der Himmel grün?", Arrays.asList(new AntwortDto("Ja", false), new AntwortDto("Nein", true))));
-        questions.add(new MultipleChoiceDto("multiple-choice", "Wie heißt der Kanzler von Deutschland?", Arrays.asList(
-                new AntwortDto("Olaf Scholz", true),
-                new AntwortDto("Moritz Mathieu", true),
-                new AntwortDto("Christian Lindner", false),
-                new AntwortDto("Helene Fischer", false)
-        )));
-        questions.add(new FreitextDto("freitext", "Was ist Herr Mathieu", "Bundeskanzler"));
-
-        quizLoader.saveQuiz(new Quiz("Standard Quiz", questions));
         this.quizList = quizLoader.loadQuizList();
+        this.quizList.add(0, QuizFragment.getStandardQuiz());
     }
 
     @Override

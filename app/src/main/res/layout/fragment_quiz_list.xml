@@ -32,16 +32,6 @@
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textQuizList">
-
-        <Button
-            android:id="@+id/button"
-            style="@style/Widget.AppCompat.Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Button"
-            android:textAlignment="textStart" />
-
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@+id/textQuizList"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
