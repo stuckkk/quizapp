@@ -9,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import de.fhac.quizapp.R;
 
@@ -44,5 +45,10 @@ public class MultipleChoiceQuestion extends Question{
         }
 
         return antwort.istKorrekt();
+    }
+
+    @Override
+    public List<String> getRichtigeAntworten() {
+        return mapping.values().stream().filter(Antwort::istKorrekt).map(Antwort::getText).collect(Collectors.toList());
     }
 }

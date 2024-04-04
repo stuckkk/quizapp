@@ -9,6 +9,7 @@ import android.widget.EditText;
 import androidx.appcompat.content.res.AppCompatResources;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import de.fhac.quizapp.R;
@@ -44,5 +45,10 @@ public class Schaetzfrage extends Question{
             return false;
         }
 
+    }
+
+    @Override
+    public List<String> getRichtigeAntworten() {
+        return Collections.singletonList(Double.valueOf(this.loesung).toString());
     }
 }

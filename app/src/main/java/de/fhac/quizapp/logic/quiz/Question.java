@@ -21,4 +21,6 @@ public abstract class Question {
     public abstract List<View> getViews();
 
     public abstract boolean validiereAntwort(View view);
+
+    public abstract List<String> getRichtigeAntworten();
 }

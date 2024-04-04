@@ -8,6 +8,7 @@ import android.widget.EditText;
 import androidx.appcompat.content.res.AppCompatResources;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import de.fhac.quizapp.R;
@@ -38,5 +39,10 @@ public class Freitextfrage extends Question{
     @Override
     public boolean validiereAntwort(View view) {
         return textfeld.getText().toString().equalsIgnoreCase(this.loesung);
+    }
+
+    @Override
+    public List<String> getRichtigeAntworten() {
+        return Collections.singletonList(this.loesung);
     }
 }
