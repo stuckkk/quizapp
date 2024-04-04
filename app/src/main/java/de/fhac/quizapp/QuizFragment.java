@@ -51,11 +51,10 @@ public class QuizFragment extends Fragment {
 
     private int richtigeAntworten;
     private static final int TIMER_MILLIS = 10_000;
-    private static final int TIMER_INTERVAL_MILLIS = 1_000;
+    private static final int TIMER_INTERVAL_MILLIS = 100;
     private CountDownTimer timer;
-    int counter = 0;
-
     private HashMap<Question,String> gotRight;
+    ProgressBar progressBar;
 
 
     public QuizFragment() {
@@ -111,12 +110,15 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadTimer(View view) {
+         progressBar = view.findViewById(R.id.progressBar);
         this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
             TextView textView;
             @Override
             public void onTick(long millisUntilFinished) {
                 textView = view.findViewById(R.id.anzeigeTimer);
                 textView.setText(String.valueOf((millisUntilFinished / 1000) + 1));
+                progressBar.incrementProgressBy(1);
+
             }
 
             @Override
@@ -127,27 +129,9 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadNextQuestion(View view) {
-        ProgressBar progressBar = view.findViewById(R.id.progressBar);
-        final Timer t = new Timer();
-
-        TimerTask tt = new TimerTask() {
-            @Override
-            public void run() {
-                counter++;
-                progressBar.setProgress(counter);
-                if(counter == 100){
-                    t.cancel();
-                    counter = 0;
-                }
-
-            }
-        };
-        t.schedule(tt,0,100);
-
-
-
 
         timer.cancel();
+        progressBar.setProgress(0);
         clearView(view);
         Question question = getCurrentQuestion();
 
