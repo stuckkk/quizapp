@@ -68,10 +68,12 @@ public class QuizFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Quiz quiz = getArguments().getSerializable("Quiz", Quiz.class);
+        Quiz quiz;
 
-        if (quiz == null)
+        if (getArguments() == null || !getArguments().containsKey("Quiz"))
             quiz = QuizFragment.getStandardQuiz();
+        else
+            quiz = getArguments().getSerializable("Quiz", Quiz.class);
 
         List<Question> questions = convertQuestionsFromDto(quiz.getQuestions());
 
