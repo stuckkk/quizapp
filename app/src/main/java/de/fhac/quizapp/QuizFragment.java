@@ -16,6 +16,7 @@ import androidx.navigation.Navigation;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 import de.fhac.quizapp.logic.persistence.AntwortDto;
@@ -49,12 +50,15 @@ public class QuizFragment extends Fragment {
     private static final int TIMER_INTERVAL_MILLIS = 1_000;
     private CountDownTimer timer;
 
+    private HashMap<Question,String> gotRight;
+
 
     public QuizFragment() {
         this.name = "";
         this.questions = new ArrayList<>();
         this.index = 0;
         this.richtigeAntworten = 0;
+        this.gotRight = new HashMap<>();
     }
 
     /**
@@ -134,9 +138,12 @@ public class QuizFragment extends Fragment {
             layout.addView(button);
             if(button instanceof Button){
                 button.setOnClickListener(clickedView -> {
-                    if (question.validiereAntwort(clickedView))
+                    if (question.validiereAntwort(clickedView)) {
+                        this.gotRight.put(question,"Richtig");
                         richtigeAntworten++;
-
+                    } else {
+                        this.gotRight.put(question,"Falsch");
+                    }
                     loadNextQuestion(view);
                 });
             }
@@ -147,6 +154,7 @@ public class QuizFragment extends Fragment {
         Bundle argumente = new Bundle();
         argumente.putInt("richtigeAntworten", this.richtigeAntworten);
         argumente.putInt("anzahlFragen", this.questions.size());
+        argumente.putSerializable("gotRight",gotRight);
 
         Navigation.findNavController(view).navigate(R.id.action_quizFragment_to_resultFragment, argumente);
     }
