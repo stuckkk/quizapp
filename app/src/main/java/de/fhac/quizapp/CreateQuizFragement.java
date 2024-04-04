@@ -101,7 +101,7 @@ public class CreateQuizFragement extends Fragment {
             Bundle bundle = new Bundle();
             bundle.putString("Quiz-Name", quizName);
 
-            Navigation.findNavController(view, R.id.)
+            Navigation.findNavController(view).navigate(R.id.action_createQuizFragement_to_frageErstellen, bundle);
         });
 
         return view;

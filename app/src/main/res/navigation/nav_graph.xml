@@ -48,5 +48,22 @@
         android:id="@+id/frageErstellen"
         android:name="de.fhac.quizapp.FrageErstellen"
         android:label="fragment_frage_erstellen"
-        tools:layout="@layout/fragment_frage_erstellen" />
+        tools:layout="@layout/fragment_frage_erstellen" >
+        <argument
+            android:name="Quiz-Name"
+            app:argType="string"
+            android:defaultValue="Quiz" />
+        <action
+            android:id="@+id/action_frageErstellen_to_menuFragment"
+            app:destination="@id/menuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/createQuizFragement"
+        android:name="de.fhac.quizapp.CreateQuizFragement"
+        android:label="fragment_create_quiz"
+        tools:layout="@layout/fragment_create_quiz" >
+        <action
+            android:id="@+id/action_createQuizFragement_to_frageErstellen"
+            app:destination="@id/frageErstellen" />
+    </fragment>
 </navigation>
