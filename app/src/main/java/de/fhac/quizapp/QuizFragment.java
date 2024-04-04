@@ -11,24 +11,20 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.Locale;
 
 import de.fhac.quizapp.logic.persistence.AntwortDto;
 import de.fhac.quizapp.logic.persistence.FreitextDto;
 import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
 import de.fhac.quizapp.logic.persistence.QuestionDto;
 import de.fhac.quizapp.logic.persistence.Quiz;
-import de.fhac.quizapp.logic.persistence.QuizLoader;
 import de.fhac.quizapp.logic.persistence.SchaetzfrageDto;
 import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
@@ -53,7 +49,7 @@ public class QuizFragment extends Fragment {
     private static final int TIMER_MILLIS = 10_000;
     private static final int TIMER_INTERVAL_MILLIS = 100;
     private CountDownTimer timer;
-    private HashMap<Question,String> gotRight;
+    private final HashMap<Question,String> gotRight;
     ProgressBar progressBar;
 
 
@@ -97,7 +93,7 @@ public class QuizFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
 
-        TextView titleView = view.findViewById(R.id.quiz_title);
+        TextView titleView = view.findViewById(R.id.fragestellungText);
         titleView.setText(this.name);
         for (int i = 0; i < questions.size();i++){
             this.gotRight.put(questions.get(i),"Falsch");
@@ -116,7 +112,7 @@ public class QuizFragment extends Fragment {
             @Override
             public void onTick(long millisUntilFinished) {
                 textView = view.findViewById(R.id.anzeigeTimer);
-                textView.setText(String.valueOf((millisUntilFinished / 1000) + 1));
+                textView.setText(String.format(Locale.GERMANY, getString(R.string.anzeigeSekunden), millisUntilFinished / 1000.));
                 progressBar.incrementProgressBy(1);
 
             }
