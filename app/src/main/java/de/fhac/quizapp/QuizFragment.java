@@ -96,6 +96,9 @@ public class QuizFragment extends Fragment {
 
         TextView titleView = view.findViewById(R.id.quiz_title);
         titleView.setText(this.name);
+        for (int i = 0; i < questions.size();i++){
+            this.gotRight.put(questions.get(i),"Falsch");
+        }
 
         loadTimer(view);
         loadNextQuestion(view);
@@ -141,8 +144,6 @@ public class QuizFragment extends Fragment {
                     if (question.validiereAntwort(clickedView)) {
                         this.gotRight.put(question,"Richtig");
                         richtigeAntworten++;
-                    } else {
-                        this.gotRight.put(question,"Falsch");
                     }
                     loadNextQuestion(view);
                 });
