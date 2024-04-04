@@ -8,7 +8,7 @@
     tools:context=".QuizListFragment">
 
     <TextView
-        android:id="@+id/textQuizList"
+        android:id="@+id/textQuizErstellen"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/quizList"
@@ -32,6 +32,6 @@
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textQuizList"/>
+        app:layout_constraintTop_toBottomOf="@+id/textQuizErstellen"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

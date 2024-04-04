@@ -10,6 +10,7 @@
     <string name="ja">JA</string>
     <string name="nein">NEIN</string>
     <string name="fertig">Fertig</string>
+    <string name="anzeige_sekunden">Noch %d Sekunden!</string>
     <string name="fragestellung_schaetzfrage">%s\n(%.2f%% Toleranz)</string>
     <string name="hint_textfeld_frage">Deine Antwort</string>
 
@@ -23,12 +24,14 @@
 
     <!-- QuizList-Fragment Strings -->
     <string name="quizList">Quiz Liste</string>
+
+    <!-- Quiz Erstellen Strings -->
+    <string name="quizErstellen">Neues Quiz Erstellen</string>
+    <string name="alreadyExists">Quiz existiert bereits</string>
     <string name="jaNeinFrage">Ja-Nein-Frage</string>
     <string name="multipleChoiceQuestion">Multiple-Choice-Question</string>
     <string name="freitextfrage">Freitextfrage</string>
     <string name="schaetzfrage">Schätzfrage</string>
     <string name="fragenErstellen">Fragen Erstellen und zum Quiz hinzufügen</string>
     <string name="anzeigeSekunden">%1.1f</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
