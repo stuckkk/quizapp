@@ -4,6 +4,8 @@ import android.content.Context;
 import android.view.View;
 import android.widget.Button;
 
+import androidx.appcompat.content.res.AppCompatResources;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +22,7 @@ public class MultipleChoiceQuestion extends Question{
         for (Antwort antwort : antworten) {
             temp = new Button(context);
             temp.setText(antwort.getText());
-           // temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.btn_selector));
+            temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
             this.mapping.put(temp, antwort);
         }
     }

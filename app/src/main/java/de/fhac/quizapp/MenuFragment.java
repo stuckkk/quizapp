@@ -33,7 +33,7 @@ public class MenuFragment extends Fragment {
 
         super.onResume();
 
-        Button myButton = getView().findViewById(R.id.button2);
+        Button myButton = getView().findViewById(R.id.play);
 
         myButton.setOnClickListener(new View.OnClickListener() {
             @Override

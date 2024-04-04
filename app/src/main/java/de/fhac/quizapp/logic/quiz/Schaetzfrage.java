@@ -6,6 +6,8 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 
+import androidx.appcompat.content.res.AppCompatResources;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,6 +24,7 @@ public class Schaetzfrage extends Question{
         this.toleranz = toleranz;
         this.eingabe = new Button(context);
         this.eingabe.setText(context.getResources().getString(R.string.fertig));
+        this.eingabe.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
         this.textfeld = new EditText(context);
         this.textfeld.setInputType(EditorInfo.TYPE_CLASS_NUMBER);
     }

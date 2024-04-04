@@ -2,10 +2,12 @@
 <resources>
     <color name="black">@android:color/black</color>
     <color name="white">@android:color/white</color>
+    <color name="bg">#40E0D0</color>
 
     <color name="fontColor">@color/black</color>
     <color name="backgroundColor">@color/white</color>
 
     <color name="buttonColor">@android:color/darker_gray</color>
     <color name="buttonFontColor">@color/white</color>
+    <color name="blue">#000099</color>
 </resources>

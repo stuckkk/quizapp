@@ -92,7 +92,7 @@ public class QuizFragment extends Fragment {
 
 
         String quizName = getArguments().getString("Quiz-Name", "Quiz");
-        TextView titleView = view.findViewById(R.id.quiz_title);
+        TextView titleView = view.findViewById(R.id.fragestellungText);
 
         titleView.setText(quizName);
 
