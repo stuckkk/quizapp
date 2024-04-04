@@ -2,20 +2,17 @@ package de.fhac.quizapp;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.os.CountDownTimer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
@@ -35,8 +32,6 @@ public class QuizFragment extends Fragment {
     private int index;
 
     private int richtigeAntworten;
-
-    private CountDownTimer timer;
 
 
     public QuizFragment() {
@@ -76,24 +71,6 @@ public class QuizFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_quiz, container, false);
-        this.timer = new CountDownTimer(12_000, 2_000) {
-            private int timerCounter = 8;
-            public boolean isRunning = true;
-            @Override
-            public void onTick(long millisUntilFinished) {
-                if(timerCounter >= 0) {
-                    Toast.makeText(getContext(), String.format(Locale.GERMANY, getResources().getString(R.string.anzeige_sekunden), this.timerCounter), Toast.LENGTH_SHORT).show();
-                    this.timerCounter -= 2;
-                }
-            }
-
-            @Override
-            public void onFinish() {
-                loadNextQuestion(view);
-                this.timerCounter = 8;
-                isRunning = false;
-            }
-        };
 
         String quizName = getArguments().getString("Quiz-Name", "Quiz");
         TextView titleView = view.findViewById(R.id.quiz_title);
@@ -101,12 +78,10 @@ public class QuizFragment extends Fragment {
         titleView.setText(quizName);
 
         loadNextQuestion(view);
-
         return view;
     }
 
     private void loadNextQuestion(View view) {
-        timer.cancel();
         clearView(view);
         Question question = getCurrentQuestion();
 
@@ -114,8 +89,6 @@ public class QuizFragment extends Fragment {
             showResults(view);
             return;
         }
-
-        timer.start();
 
         TextView textFragestellung = view.findViewById(R.id.fragestellungText);
         textFragestellung.setText(question.getFragestellung());
@@ -135,7 +108,6 @@ public class QuizFragment extends Fragment {
     }
 
     private void showResults(View view) {
-        this.timer.cancel();
         Bundle argumente = new Bundle();
         argumente.putInt("richtigeAntworten", this.richtigeAntworten);
         argumente.putInt("anzahlFragen", this.questions.size());
