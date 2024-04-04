@@ -21,6 +21,7 @@ import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
 import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
 import de.fhac.quizapp.logic.quiz.Question;
+import de.fhac.quizapp.logic.quiz.Schaetzfrage;
 import de.fhac.quizapp.logic.quiz.YesNoQuestion;
 
 /**
@@ -66,6 +67,7 @@ public class QuizFragment extends Fragment {
                 new Antwort("Helene Fischer", false)
         }, getContext()));
         this.questions.add(new Freitextfrage("Was ist Herr Mathieu", "Bundeskanzler", getContext()));
+        this.questions.add(new Schaetzfrage("Wie viele Einwohner hat DE?", 83_000_000., .1, getContext()));
     }
 
     @SuppressLint("ResourceAsColor")

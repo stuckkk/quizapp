@@ -29,11 +29,6 @@ public class Freitextfrage extends Question{
 
     @Override
     public boolean validiereAntwort(View view) {
-        if(!(view instanceof EditText)){
-            return false;
-        }
-
-        EditText text = (EditText) view;
-        return text.getText().toString().equalsIgnoreCase(this.loesung);
+        return textfeld.getText().toString().equalsIgnoreCase(this.loesung);
     }
 }
