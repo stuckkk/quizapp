@@ -11,7 +11,7 @@
     <string name="nein">NEIN</string>
     <string name="fertig">Fertig</string>
     <string name="anzeige_sekunden">Noch %d Sekunden!</string>
-    <string name="fragestellung_schaetzfrage">%s (%.2f%% Toleranz)</string>
+    <string name="fragestellung_schaetzfrage">%s\n(%.2f%% Toleranz)</string>
 
     <!-- Result-Fragment Strings -->
     <string name="title">Quiz</string>

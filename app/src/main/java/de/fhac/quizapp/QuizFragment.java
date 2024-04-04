@@ -25,6 +25,7 @@ import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
 import de.fhac.quizapp.logic.persistence.QuestionDto;
 import de.fhac.quizapp.logic.persistence.Quiz;
 import de.fhac.quizapp.logic.persistence.QuizLoader;
+import de.fhac.quizapp.logic.persistence.SchaetzfrageDto;
 import de.fhac.quizapp.logic.quiz.Antwort;
 import de.fhac.quizapp.logic.quiz.Freitextfrage;
 import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
@@ -97,7 +98,14 @@ public class QuizFragment extends Fragment {
         TextView titleView = view.findViewById(R.id.quiz_title);
         titleView.setText(this.name);
 
-         this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
+        loadTimer(view);
+        loadNextQuestion(view);
+
+        return view;
+    }
+
+    private void loadTimer(View view) {
+        this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
             TextView textView;
             @Override
             public void onTick(long millisUntilFinished) {
@@ -110,16 +118,6 @@ public class QuizFragment extends Fragment {
                 loadNextQuestion(view);
             }
         };
-
-
-        String quizName = getArguments().getString("Quiz-Name", "Quiz");
-        TextView titleView = view.findViewById(R.id.fragestellungText);
-
-        titleView.setText(quizName);
-
-        loadNextQuestion(view);
-
-        return view;
     }
 
     private void loadNextQuestion(View view) {
@@ -184,7 +182,6 @@ public class QuizFragment extends Fragment {
 
         questionDtoList.forEach(questionDto -> {
             MultipleChoiceDto multipleChoiceDto;
-            FreitextDto freitextDto;
 
             switch (questionDto.getType()) {
                 case "yes-no":
@@ -210,10 +207,19 @@ public class QuizFragment extends Fragment {
                     ));
                     break;
                 case "freitext":
-                    freitextDto = (FreitextDto) questionDto;
+                    FreitextDto freitextDto = (FreitextDto) questionDto;
                     questionList.add(new Freitextfrage(
                             freitextDto.getFragestellung(),
                             freitextDto.getLoesung(),
+                            getContext()
+                    ));
+                    break;
+                case "schaetzfrage":
+                    SchaetzfrageDto schaetzfrageDto = (SchaetzfrageDto) questionDto;
+                    questionList.add(new Schaetzfrage(
+                            schaetzfrageDto.getFragestellung(),
+                            schaetzfrageDto.getLoesung(),
+                            schaetzfrageDto.getToleranz(),
                             getContext()
                     ));
                     break;
@@ -234,6 +240,7 @@ public class QuizFragment extends Fragment {
                 new AntwortDto("Helene Fischer", false)
         )));
         questions.add(new FreitextDto("freitext", "Was ist Herr Mathieu", "Bundeskanzler"));
+        questions.add(new SchaetzfrageDto("schaetzfrage", "Wie viele Einwohner hat DE?", 83_000_000, 0.1));
 
         return new Quiz("Standard Quiz", questions);
     }
