@@ -228,7 +228,7 @@ public class QuizFragment extends Fragment {
                 new AntwortDto("Christian Lindner", false),
                 new AntwortDto("Helene Fischer", false)
         )));
-        questions.add(new FreitextDto("freitext", "Was ist Herr Mathieu", "Bundeskanzler"));
+        questions.add(new FreitextDto("freitext", "Woraus besteht ein Diamant?", "Kohlenstoff"));
         questions.add(new SchaetzfrageDto("schaetzfrage", "Wie viele Einwohner hat DE?", 83_000_000, 0.1));
 
         return new Quiz("Standard Quiz", questions);

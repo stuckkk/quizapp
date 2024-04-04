@@ -1,6 +1,5 @@
 package de.fhac.quizapp;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -12,20 +11,10 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-import de.fhac.quizapp.logic.persistence.AntwortDto;
-import de.fhac.quizapp.logic.persistence.FreitextDto;
-import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
-import de.fhac.quizapp.logic.persistence.QuestionDto;
 import de.fhac.quizapp.logic.persistence.Quiz;
 import de.fhac.quizapp.logic.persistence.QuizLoader;
-import de.fhac.quizapp.logic.quiz.Antwort;
-import de.fhac.quizapp.logic.quiz.Freitextfrage;
-import de.fhac.quizapp.logic.quiz.MultipleChoiceQuestion;
-import de.fhac.quizapp.logic.quiz.YesNoQuestion;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -33,7 +22,6 @@ import de.fhac.quizapp.logic.quiz.YesNoQuestion;
  * create an instance of this fragment.
  */
 public class QuizListFragment extends Fragment {
-    private QuizLoader quizLoader;
     private List<Quiz> quizList;
 
     public QuizListFragment() {
@@ -53,7 +41,7 @@ public class QuizListFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        this.quizLoader = new QuizLoader(getContext());
+        QuizLoader quizLoader = new QuizLoader(getContext());
 
         this.quizList = quizLoader.loadQuizList();
         this.quizList.add(0, QuizFragment.getStandardQuiz());
