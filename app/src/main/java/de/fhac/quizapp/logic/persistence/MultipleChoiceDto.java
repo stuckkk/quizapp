@@ -9,6 +9,10 @@ import java.util.List;
 public class MultipleChoiceDto extends QuestionDto{
     private final List<AntwortDto> antworten;
 
+    public MultipleChoiceDto(String fragestellung, List<AntwortDto> antworten) {
+        this("multiple-choice", fragestellung, antworten);
+    }
+
     @JsonCreator
     public MultipleChoiceDto(
             @JsonProperty("type") String type,

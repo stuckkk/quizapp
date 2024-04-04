@@ -1,17 +1,11 @@
 package de.fhac.quizapp;
 
-import static android.content.Context.LAYOUT_INFLATER_SERVICE;
-import static androidx.core.content.ContextCompat.getSystemService;
-
 import android.os.Bundle;
 
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.RecyclerView;
 
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,19 +17,9 @@ import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.chip.Chip;
+import java.util.*;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-import de.fhac.quizapp.logic.persistence.AntwortDto;
-import de.fhac.quizapp.logic.persistence.FreitextDto;
-import de.fhac.quizapp.logic.persistence.MultipleChoiceDto;
-import de.fhac.quizapp.logic.persistence.QuestionDto;
-import de.fhac.quizapp.logic.persistence.Quiz;
-import de.fhac.quizapp.logic.persistence.QuizLoader;
-import de.fhac.quizapp.logic.persistence.SchaetzfrageDto;
+import de.fhac.quizapp.logic.persistence.*;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -44,6 +28,9 @@ import de.fhac.quizapp.logic.persistence.SchaetzfrageDto;
  */
 public class FrageErstellen extends Fragment {
     private Quiz quiz;
+
+    private PopupWindow popup;
+    private LinearLayout questionListe;
 
     public FrageErstellen() {
     }
@@ -71,11 +58,10 @@ public class FrageErstellen extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_frage_erstellen, container, false);
 
-        LinearLayout quizListe = view.findViewById(R.id.fragenListe);
+        this.questionListe = view.findViewById(R.id.fragenListe);
 
         view.findViewById(R.id.freitextfrage).setOnClickListener(button -> {
-            PopupWindow popup = createPopupWindow("Freitext");
-            View content = popup.getContentView();
+            View content = createPopupWindow("Freitext");
             LinearLayout layout = content.findViewById(R.id.layoutAttributes);
 
             EditText antwort = new EditText(layout.getContext());
@@ -86,28 +72,17 @@ public class FrageErstellen extends Fragment {
                 EditText fragenstellung = content.findViewById(R.id.editQuestion);
 
                 if (!fragenstellung.getText().toString().isEmpty() && !antwort.getText().toString().isEmpty()) {
-                    this.quiz.getQuestions().add(new FreitextDto(
-                            "freitext",
+                    this.addQuestion(new FreitextDto(
                             fragenstellung.getText().toString(),
                             antwort.getText().toString()
-                    ));
-
-                    TextView frage = new TextView(getContext());
-                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Freitext"));
-                    frage.setTextSize(12);
-
-                    quizListe.addView(frage);
-                    popup.dismiss();
+                    ), "Freitext");
                 }
             });
         });
 
         view.findViewById(R.id.jaNeinFrage).setOnClickListener(button -> {
-            PopupWindow popup = createPopupWindow("Ja-Nein Frage");
-            View content = popup.getContentView();
+            View content = createPopupWindow("Ja-Nein Frage");
             LinearLayout layout = content.findViewById(R.id.layoutAttributes);
-
-            layout.setOrientation(LinearLayout.HORIZONTAL);
 
             CheckBox checkBox = new CheckBox(layout.getContext());
             checkBox.setText("Ist Korrekt ?");
@@ -117,29 +92,20 @@ public class FrageErstellen extends Fragment {
                 EditText fragenstellung = content.findViewById(R.id.editQuestion);
 
                 if (!fragenstellung.getText().toString().isEmpty()) {
-                    this.quiz.getQuestions().add(new MultipleChoiceDto(
+                    this.addQuestion(new MultipleChoiceDto(
                             "yes-no",
                             fragenstellung.getText().toString(),
                             Arrays.asList(
                                     new AntwortDto("Ja", checkBox.isChecked()),
                                     new AntwortDto("Nein", !checkBox.isChecked())
                             )
-                    ));
-
-                    TextView frage = new TextView(getContext());
-                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Ja/Nein"));
-                    frage.setTextSize(12);
-
-                    quizListe.addView(frage);
-
-                    popup.dismiss();
+                    ), "Ja-Nein");
                 }
             });
         });
 
         view.findViewById(R.id.schaetzfrage).setOnClickListener(button -> {
-            PopupWindow popup = createPopupWindow("Schätzfrage");
-            View content = popup.getContentView();
+            View content = createPopupWindow("Schätzfrage");
             LinearLayout layout = content.findViewById(R.id.layoutAttributes);
 
             EditText antwort = new EditText(layout.getContext());
@@ -157,56 +123,48 @@ public class FrageErstellen extends Fragment {
                         !antwort.getText().toString().isEmpty() &&
                         !toleranz.getText().toString().isEmpty()
                 ) {
-                    this.quiz.getQuestions().add(new SchaetzfrageDto(
-                            "schaetzfrage",
+                    this.addQuestion(new SchaetzfrageDto(
                             fragenstellung.getText().toString(),
                             Double.parseDouble(antwort.getText().toString()),
                             Double.parseDouble(toleranz.getText().toString())
-                    ));
-
-                    TextView frage = new TextView(getContext());
-                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Schätzung"));
-                    frage.setTextSize(12);
-
-                    quizListe.addView(frage);
-                    popup.dismiss();
+                    ), "Schätzfrage");
                 }
             });
         });
 
         view.findViewById(R.id.multiplechoice).setOnClickListener(button -> {
-            PopupWindow popup = createPopupWindow("Multiple Choice");
-            View content = popup.getContentView();
+            Map<EditText, CheckBox> answers = new HashMap<>();
+
+            View content = createPopupWindow("Multiple Choice");
             LinearLayout layout = content.findViewById(R.id.layoutAttributes);
 
-            EditText antwort = new EditText(layout.getContext());
-            antwort.setHint("Lösung");
-            layout.addView(antwort);
+            LinearLayout antwortLayout = new LinearLayout(getContext());
+            antwortLayout.setOrientation(LinearLayout.VERTICAL);
+            layout.addView(antwortLayout);
 
-            EditText toleranz = new EditText(layout.getContext());
-            toleranz.setHint("Toleranz");
-            layout.addView(toleranz);
+            Button buttonNeueAntwort = new Button(getContext());
+            buttonNeueAntwort.setText("Neue Antwort");
+            buttonNeueAntwort.setOnClickListener(clickedButton -> addQuestionToLayout(antwortLayout, answers));
+            layout.addView(buttonNeueAntwort);
 
             content.findViewById(R.id.buttonFrageErstellen).setOnClickListener(clickedButton -> {
                 EditText fragenstellung = content.findViewById(R.id.editQuestion);
 
-                if (!fragenstellung.getText().toString().isEmpty() &&
-                        !antwort.getText().toString().isEmpty() &&
-                        !toleranz.getText().toString().isEmpty()
-                ) {
-                    this.quiz.getQuestions().add(new SchaetzfrageDto(
-                            "schaetzfrage",
+                if (!fragenstellung.getText().toString().isEmpty() && !answers.isEmpty()) {
+                    ArrayList<AntwortDto> antworten = new ArrayList<>();
+
+                    answers.forEach((editText, checkBox) -> {
+                        if (!editText.getText().toString().isEmpty())
+                            antworten.add(new AntwortDto(editText.getText().toString(), checkBox.isChecked()));
+                    });
+
+                    if (antworten.size() != answers.size())
+                        return;
+
+                    this.addQuestion(new MultipleChoiceDto(
                             fragenstellung.getText().toString(),
-                            Double.parseDouble(antwort.getText().toString()),
-                            Double.parseDouble(toleranz.getText().toString())
-                    ));
-
-                    TextView frage = new TextView(getContext());
-                    frage.setText(String.format("%s (%s)", fragenstellung.getText().toString(), "Multiple-Choice"));
-                    frage.setTextSize(12);
-
-                    quizListe.addView(frage);
-                    popup.dismiss();
+                            antworten
+                    ), "Multiple-Choice");
                 }
             });
         });
@@ -226,21 +184,57 @@ public class FrageErstellen extends Fragment {
         return view;
     }
 
-    private PopupWindow createPopupWindow(String titel) {
-        PopupWindow popupWindow = new PopupWindow();
-        popupWindow.setWidth(ViewGroup.LayoutParams.WRAP_CONTENT);
-        popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
-        popupWindow.setBackgroundDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.popup));
-        popupWindow.setFocusable(true);
+    private View createPopupWindow(String titel) {
+        this.popup = new PopupWindow();
+        this.popup.setWidth(ViewGroup.LayoutParams.WRAP_CONTENT);
+        this.popup.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
+        this.popup.setBackgroundDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.popup));
+        this.popup.setFocusable(true);
 
         View contentView = getLayoutInflater().inflate(R.layout.popup_frage_erstellen, null);
 
         TextView fragenart = contentView.findViewById(R.id.textFragenart);
         fragenart.setText(titel);
 
-        popupWindow.setContentView(contentView);
-        popupWindow.showAsDropDown(getView().findViewById(R.id.popupLayout));
+        this.popup.setContentView(contentView);
+        this.popup.showAsDropDown(getView().findViewById(R.id.popupLayout));
 
-        return popupWindow;
+        return contentView;
+    }
+
+    private void addQuestion(QuestionDto question, String typ) {
+        this.quiz.getQuestions().add(question);
+
+        TextView frage = new TextView(getContext());
+        frage.setText(String.format("%s (%s)", question.getFragestellung(), typ));
+        frage.setTextSize(12);
+
+        this.questionListe.addView(frage);
+        popup.dismiss();
+    }
+
+    private void addQuestionToLayout(LinearLayout layout, Map<EditText, CheckBox> answers) {
+        LinearLayout answerLayout = new LinearLayout(getContext());
+        answerLayout.setOrientation(LinearLayout.HORIZONTAL);
+
+        EditText answer = new EditText(getContext());
+        answer.setHint("Antwort");
+        answer.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1.0f
+        ));
+        answerLayout.addView(answer);
+
+        CheckBox isCorrect = new CheckBox(getContext());
+        isCorrect.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                0f
+        ));
+        answerLayout.addView(isCorrect);
+
+        layout.addView(answerLayout);
+        answers.put(answer, isCorrect);
     }
 }

@@ -4,13 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".FrageErstellen">
+    android:background="@drawable/homebg">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/popupLayout"
         android:layout_width="350dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="150dp"
+        android:layout_marginTop="120dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -26,6 +26,7 @@
         android:gravity="center"
         android:text="@string/fragenErstellen"
         android:textAlignment="center"
+        android:textColor="#ffa833"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout"
@@ -51,24 +52,32 @@
             android:id="@+id/freitextfrage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/btn_selector"
             android:text="@string/freitextfrage" />
 
         <Button
             android:id="@+id/multiplechoice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/btn_selector"
             android:text="@string/multipleChoiceQuestion" />
 
         <Button
             android:id="@+id/jaNeinFrage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/btn_selector"
             android:text="@string/jaNeinFrage" />
 
         <Button
             android:id="@+id/schaetzfrage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/btn_selector"
             android:text="@string/schaetzfrage" />
     </LinearLayout>
 
@@ -79,7 +88,10 @@
         android:layout_marginStart="162dp"
         android:layout_marginTop="32dp"
         android:layout_marginEnd="162dp"
-        android:text="@string/fertig"
+        android:background="@drawable/caseborder"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:text="Quiz erstellen"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout" />

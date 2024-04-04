@@ -7,6 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class FreitextDto extends QuestionDto {
     private final String loesung;
 
+    public FreitextDto(String fragestellung, String loesung) {
+        this("freitext", fragestellung, loesung);
+    }
+
     @JsonCreator
     public FreitextDto(
             @JsonProperty("type") String type,

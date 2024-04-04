@@ -10,6 +10,10 @@ public class SchaetzfrageDto extends QuestionDto {
     private double loesung;
     private double toleranz;
 
+    public SchaetzfrageDto(String fragestellung, double loesung, double toleranz) {
+        this("schaetzfrage", fragestellung, loesung, toleranz);
+    }
+
     @JsonCreator
     public SchaetzfrageDto (
             @JsonProperty("type") String type,
