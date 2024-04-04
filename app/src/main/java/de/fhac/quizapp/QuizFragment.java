@@ -8,8 +8,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
@@ -18,6 +20,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import de.fhac.quizapp.logic.persistence.AntwortDto;
 import de.fhac.quizapp.logic.persistence.FreitextDto;
@@ -49,6 +53,7 @@ public class QuizFragment extends Fragment {
     private static final int TIMER_MILLIS = 10_000;
     private static final int TIMER_INTERVAL_MILLIS = 1_000;
     private CountDownTimer timer;
+    int counter = 0;
 
     private HashMap<Question,String> gotRight;
 
@@ -123,6 +128,26 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadNextQuestion(View view) {
+        ProgressBar progressBar = view.findViewById(R.id.progressBar);
+        final Timer t = new Timer();
+
+        TimerTask tt = new TimerTask() {
+            @Override
+            public void run() {
+                counter++;
+                progressBar.setProgress(counter);
+                if(counter == 100){
+                    t.cancel();
+                    counter = 0;
+                }
+
+            }
+        };
+        t.schedule(tt,0,100);
+
+
+
+
         timer.cancel();
         clearView(view);
         Question question = getCurrentQuestion();
