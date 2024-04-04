@@ -29,6 +29,7 @@ public class Schaetzfrage extends Question{
         this.textfeld = new EditText(context);
         this.textfeld.setInputType(EditorInfo.TYPE_CLASS_NUMBER);
         this.textfeld.setSingleLine(true);
+        this.textfeld.setHint(context.getString(R.string.hint_textfeld_frage));
     }
 
     @Override

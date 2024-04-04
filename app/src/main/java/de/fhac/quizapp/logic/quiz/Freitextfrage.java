@@ -29,6 +29,7 @@ public class Freitextfrage extends Question{
         this.eingabe.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
         this.textfeld = new EditText(context);
         this.textfeld.setSingleLine(true);
+        this.textfeld.setHint(context.getString(R.string.hint_textfeld_frage));
     }
 
     @Override

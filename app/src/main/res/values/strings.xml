@@ -12,6 +12,7 @@
     <string name="fertig">Fertig</string>
     <string name="anzeige_sekunden">Noch %d Sekunden!</string>
     <string name="fragestellung_schaetzfrage">%s\n(%.2f%% Toleranz)</string>
+    <string name="hint_textfeld_frage">Deine Antwort</string>
 
     <!-- Result-Fragment Strings -->
     <string name="title">Quiz</string>
