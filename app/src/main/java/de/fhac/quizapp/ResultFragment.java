@@ -71,20 +71,6 @@ public class ResultFragment extends Fragment {
             layout.addView(detail);
         }
 
-        /*
-        HashMap gotRight = null;
-        if (getArguments().getSerializable("gotRight") instanceof HashMap){
-            gotRight = (HashMap)getArguments().getSerializable("gotRight");
-        }
-
-        assert gotRight != null;
-        for (Map.Entry<Question,String> entry: gotRight.entrySet()) {
-
-            TextView question1 = new TextView(getContext());
-            question1.setText("String");
-        }
-
-         */
 
         return view;
     }
