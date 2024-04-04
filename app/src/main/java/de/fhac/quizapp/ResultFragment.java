@@ -13,6 +13,11 @@ import android.widget.TextView;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import de.fhac.quizapp.logic.quiz.Question;
+
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import de.fhac.quizapp.logic.quiz.Question;
