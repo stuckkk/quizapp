@@ -27,6 +27,7 @@ public class Schaetzfrage extends Question{
         this.eingabe.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
         this.textfeld = new EditText(context);
         this.textfeld.setInputType(EditorInfo.TYPE_CLASS_NUMBER);
+        this.textfeld.setSingleLine(true);
     }
 
     @Override

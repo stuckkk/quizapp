@@ -7,7 +7,10 @@ import java.util.List;
 public abstract class Question {
     protected String fragestellung;
 
-    protected Question(String fragestellung){
+    protected Question(String fragestellung) throws IllegalArgumentException{
+        if(fragestellung == null || fragestellung.isEmpty()){
+            throw new IllegalArgumentException("Fragestellung ist leer.");
+        }
         this.fragestellung = fragestellung;
     }
 

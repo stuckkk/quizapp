@@ -1,6 +1,5 @@
 package de.fhac.quizapp.logic.quiz;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.View;
 import android.widget.Button;
@@ -18,13 +17,17 @@ public class Freitextfrage extends Question{
     private final Button eingabe;
     private final EditText textfeld;
 
-    public Freitextfrage(String fragestellung, String loesung, Context context) {
+    public Freitextfrage(String fragestellung, String loesung, Context context) throws IllegalArgumentException{
         super(fragestellung);
+        if(loesung == null || loesung.isEmpty()){
+            throw new IllegalArgumentException("String der Lösung ist null oder leer.");
+        }
         this.loesung = loesung;
         this.eingabe = new Button(context);
         this.eingabe.setText(context.getResources().getString(R.string.fertig));
         this.eingabe.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
         this.textfeld = new EditText(context);
+        this.textfeld.setSingleLine(true);
     }
 
     @Override

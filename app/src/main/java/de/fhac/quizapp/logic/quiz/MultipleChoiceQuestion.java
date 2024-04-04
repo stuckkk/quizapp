@@ -15,8 +15,11 @@ import de.fhac.quizapp.R;
 public class MultipleChoiceQuestion extends Question{
     protected final HashMap<View, Antwort> mapping;
 
-    public MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) {
+    public MultipleChoiceQuestion(String fragestellung, Antwort[] antworten, Context context) throws IllegalArgumentException{
         super(fragestellung);
+        if(antworten == null || antworten.length == 0){
+            throw new IllegalArgumentException("Antworten Array ist null oder leer.");
+        }
         Button temp;
         mapping = new HashMap<>();
         for (Antwort antwort : antworten) {
@@ -36,8 +39,9 @@ public class MultipleChoiceQuestion extends Question{
     public boolean validiereAntwort(View view) {
         Antwort antwort = this.mapping.get(view);
 
-        if (antwort == null)
+        if (antwort == null) {
             return false;
+        }
 
         return antwort.istKorrekt();
     }

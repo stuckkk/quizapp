@@ -81,7 +81,7 @@ public class QuizFragment extends Fragment {
             @Override
             public void onTick(long millisUntilFinished) {
                 textView = view.findViewById(R.id.anzeigeTimer);
-                textView.setText(String.valueOf(millisUntilFinished / 1000));
+                textView.setText(String.valueOf((millisUntilFinished / 1000) + 1));
             }
 
             @Override
