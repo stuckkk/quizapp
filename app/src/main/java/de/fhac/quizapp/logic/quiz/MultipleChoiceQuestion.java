@@ -3,6 +3,7 @@ package de.fhac.quizapp.logic.quiz;
 import android.content.Context;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.content.res.AppCompatResources;
 
@@ -25,6 +26,14 @@ public class MultipleChoiceQuestion extends Question{
         mapping = new HashMap<>();
         for (Antwort antwort : antworten) {
             temp = new Button(context);
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 10, 0, 10);
+            temp.setLayoutParams(params);
+
             temp.setText(antwort.getText());
             temp.setBackground(AppCompatResources.getDrawable(context, R.drawable.caseborder));
             this.mapping.put(temp, antwort);
