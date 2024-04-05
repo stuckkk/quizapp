@@ -50,6 +50,7 @@ public class FrageErstellenFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        assert getArguments() != null;
         String quizName = getArguments().getString("Quiz-Name", "Quiz");
         this.quiz = new Quiz(quizName, new ArrayList<>());
     }
@@ -185,9 +186,7 @@ public class FrageErstellenFragment extends Fragment {
             Navigation.findNavController(view).navigate(R.id.action_frageErstellen_to_menuFragment);
         });
 
-        view.findViewById(R.id.button_to_menu).setOnClickListener(button -> {
-            Navigation.findNavController(view).navigate(R.id.action_frageErstellen_to_menuFragment);
-        });
+        view.findViewById(R.id.button_to_menu).setOnClickListener(button -> Navigation.findNavController(view).navigate(R.id.action_frageErstellen_to_menuFragment));
 
         return view;
     }
@@ -196,7 +195,7 @@ public class FrageErstellenFragment extends Fragment {
         this.popup = new PopupWindow();
         this.popup.setWidth(ViewGroup.LayoutParams.WRAP_CONTENT);
         this.popup.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
-        this.popup.setBackgroundDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.popup));
+        this.popup.setBackgroundDrawable(AppCompatResources.getDrawable(requireContext(), R.drawable.popup));
         this.popup.setFocusable(true);
 
         View contentView = getLayoutInflater().inflate(R.layout.popup_frage_erstellen, null);
@@ -205,7 +204,7 @@ public class FrageErstellenFragment extends Fragment {
         fragenart.setText(titel);
 
         this.popup.setContentView(contentView);
-        this.popup.showAsDropDown(getView().findViewById(R.id.popupLayout));
+        this.popup.showAsDropDown(requireView().findViewById(R.id.popupLayout));
 
         return contentView;
     }

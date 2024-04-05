@@ -4,11 +4,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import de.fhac.quizapp.logic.quiz.Schaetzfrage;
 
 public class SchaetzfrageDto extends QuestionDto {
-    private double loesung;
-    private double toleranz;
+    private final double loesung;
+    private final double toleranz;
 
     public SchaetzfrageDto(String fragestellung, double loesung, double toleranz) {
         this("schaetzfrage", fragestellung, loesung, toleranz);

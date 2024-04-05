@@ -1,6 +1,5 @@
 package de.fhac.quizapp.logic.quiz;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.View;
 import android.widget.Button;

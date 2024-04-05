@@ -35,9 +35,9 @@ public class QuizRepository {
     }
 
     public List<Quiz> loadQuizList() {
-        List<Quiz> quizList = null;
+        List<Quiz> quizList;
 
-        try (FileInputStream fileInputStream = this.fileContext.openFileInput(this.FILENAME);) {
+        try (FileInputStream fileInputStream = this.fileContext.openFileInput(this.FILENAME)) {
             quizList = this.mapper.readValue(fileInputStream, new TypeReference<List<Quiz>>(){});
         } catch (IOException e) {
             Log.w("Persistence", e.getMessage());

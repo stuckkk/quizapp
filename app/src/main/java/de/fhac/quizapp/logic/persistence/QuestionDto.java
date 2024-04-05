@@ -3,15 +3,10 @@ package de.fhac.quizapp.logic.persistence;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSetter;
-
-import java.util.List;
-
-import de.fhac.quizapp.logic.quiz.Antwort;
 
 public abstract class QuestionDto {
-    private String type;
-    private String fragestellung;
+    private final String type;
+    private final String fragestellung;
 
     @JsonCreator
     public QuestionDto(

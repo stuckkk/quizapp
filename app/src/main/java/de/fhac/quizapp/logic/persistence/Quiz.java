@@ -8,8 +8,8 @@ import java.io.Serializable;
 import java.util.List;
 
 public class Quiz implements Serializable {
-    private String name;
-    private List<QuestionDto> questions;
+    private final String name;
+    private final List<QuestionDto> questions;
 
     @JsonCreator
     public Quiz(@JsonProperty("name") String name,

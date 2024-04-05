@@ -50,7 +50,7 @@ public class QuizFragment extends Fragment {
     private static final int TIMER_INTERVAL_MILLIS = 100;
     private CountDownTimer timer;
     private final HashMap<Question,String> gotRight;
-    ProgressBar progressBar;
+    private ProgressBar progressBar;
 
 
     public QuizFragment() {
@@ -81,6 +81,7 @@ public class QuizFragment extends Fragment {
         else
             quiz = getArguments().getSerializable("Quiz", Quiz.class);
 
+        assert quiz != null;
         List<Question> questions = convertQuestionsFromDto(quiz.getQuestions());
 
         this.name = quiz.getName();
@@ -107,7 +108,7 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadTimer(View view) {
-         progressBar = view.findViewById(R.id.progressBar);
+        progressBar = view.findViewById(R.id.progressBar);
         this.timer = new CountDownTimer(TIMER_MILLIS, TIMER_INTERVAL_MILLIS) {
             TextView textView;
             @Override
@@ -126,9 +127,7 @@ public class QuizFragment extends Fragment {
     }
 
     private void loadNextQuestion(View view) {
-
         timer.cancel();
-        progressBar.setProgress(0);
         clearView(view);
         Question question = getCurrentQuestion();
 
@@ -136,6 +135,7 @@ public class QuizFragment extends Fragment {
             showResults(view);
             return;
         }
+        progressBar.setProgress(0);
         timer.start();
 
         TextView textFragestellung = view.findViewById(R.id.fragestellungText);
@@ -223,7 +223,7 @@ public class QuizFragment extends Fragment {
                             schaetzfrageDto.getFragestellung(),
                             schaetzfrageDto.getLoesung(),
                             schaetzfrageDto.getToleranz(),
-                            getContext()
+                            requireContext()
                     ));
                     break;
             }
