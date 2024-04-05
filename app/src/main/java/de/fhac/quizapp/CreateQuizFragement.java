@@ -1,9 +1,7 @@
 package de.fhac.quizapp;
 
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
@@ -16,14 +14,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import com.google.android.material.snackbar.Snackbar;
-
-import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import de.fhac.quizapp.logic.persistence.Quiz;
-import de.fhac.quizapp.logic.persistence.QuizLoader;
+import de.fhac.quizapp.logic.persistence.QuizRepository;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -52,9 +47,9 @@ public class CreateQuizFragement extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        QuizLoader quizLoader = new QuizLoader(getContext());
+        QuizRepository quizRepository = new QuizRepository(getContext());
 
-        this.existingQuizNames = quizLoader.loadQuizList().stream()
+        this.existingQuizNames = quizRepository.loadQuizList().stream()
                 .map(Quiz::getName)
                 .collect(Collectors.toList());
 

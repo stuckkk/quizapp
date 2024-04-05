@@ -60,6 +60,7 @@ public class FrageErstellenFragment extends Fragment {
 
         this.questionListe = view.findViewById(R.id.fragenListe);
 
+        // MENÜ BUTTONS
         view.findViewById(R.id.freitextfrage).setOnClickListener(button -> {
             View content = createPopupWindow("Freitext");
             LinearLayout layout = content.findViewById(R.id.layoutAttributes);
@@ -169,15 +170,20 @@ public class FrageErstellenFragment extends Fragment {
             });
         });
 
+        // CONTROL BUTTONS
         view.findViewById(R.id.fertig).setOnClickListener(button -> {
             if (this.quiz.getQuestions().isEmpty()) {
                 Toast.makeText(getContext(), "Noch keine Fragen erstellt", Toast.LENGTH_LONG).show();
                 return;
             }
 
-            QuizLoader quizLoader = new QuizLoader(getContext());
-            quizLoader.saveQuiz(this.quiz);
+            QuizRepository quizRepository = new QuizRepository(getContext());
+            quizRepository.saveQuiz(this.quiz);
 
+            Navigation.findNavController(view).navigate(R.id.action_frageErstellen_to_menuFragment);
+        });
+
+        view.findViewById(R.id.button_to_menu).setOnClickListener(button -> {
             Navigation.findNavController(view).navigate(R.id.action_frageErstellen_to_menuFragment);
         });
 

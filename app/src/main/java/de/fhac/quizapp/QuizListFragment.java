@@ -14,7 +14,7 @@ import android.widget.LinearLayout;
 import java.util.List;
 
 import de.fhac.quizapp.logic.persistence.Quiz;
-import de.fhac.quizapp.logic.persistence.QuizLoader;
+import de.fhac.quizapp.logic.persistence.QuizRepository;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -41,9 +41,9 @@ public class QuizListFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        QuizLoader quizLoader = new QuizLoader(getContext());
+        QuizRepository quizRepository = new QuizRepository(getContext());
 
-        this.quizList = quizLoader.loadQuizList();
+        this.quizList = quizRepository.loadQuizList();
         this.quizList.add(0, QuizFragment.getStandardQuiz());
     }
 

@@ -3,31 +3,24 @@ package de.fhac.quizapp.logic.persistence;
 import android.content.Context;
 import android.util.Log;
 
-import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 import com.fasterxml.jackson.databind.jsontype.PolymorphicTypeValidator;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
-import de.fhac.quizapp.logic.quiz.Antwort;
-
-public class QuizLoader {
+public class QuizRepository {
     private final String FILENAME = "Data.json";
     private final Context fileContext;
     private final ObjectMapper mapper;
 
-    public QuizLoader(Context context) {
+    public QuizRepository(Context context) {
         this.fileContext = context;
         this.mapper = new ObjectMapper();
 
