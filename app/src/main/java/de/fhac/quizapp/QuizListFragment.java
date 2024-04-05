@@ -1,7 +1,9 @@
 package de.fhac.quizapp;
 
+import android.app.AppComponentFactory;
 import android.os.Bundle;
 
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
@@ -59,13 +61,25 @@ public class QuizListFragment extends Fragment {
             Button button = new Button(getContext());
 
             button.setText(quiz.getName());
-            button.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            button.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.btn_selector));
+            button.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 10, 0, 10);
+            button.setLayoutParams(params);
 
             button.setOnClickListener(clickedButton -> {
                 Bundle bundle = new Bundle();
                 bundle.putSerializable("Quiz", quiz);
 
                 Navigation.findNavController(view).navigate(R.id.action_quizListFragment_to_quizFragment, bundle);
+            });
+
+            view.findViewById(R.id.buttonBack).setOnClickListener(clickedButton -> {
+                Navigation.findNavController(view).navigate(R.id.action_quizListFragment_to_menuFragment);
             });
 
             layoutQuizList.addView(button);
