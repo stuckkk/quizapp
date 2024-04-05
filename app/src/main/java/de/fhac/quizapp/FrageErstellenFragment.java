@@ -1,5 +1,7 @@
 package de.fhac.quizapp;
 
+import android.annotation.SuppressLint;
+import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.appcompat.content.res.AppCompatResources;
@@ -208,11 +210,14 @@ public class FrageErstellenFragment extends Fragment {
         return contentView;
     }
 
+    @SuppressLint("ResourceAsColor")
     private void addQuestion(QuestionDto question, String typ) {
         this.quiz.getQuestions().add(question);
 
         TextView frage = new TextView(getContext());
         frage.setText(String.format("%s (%s)", question.getFragestellung(), typ));
+        frage.setTextColor(R.color.black);
+        frage.setTypeface(frage.getTypeface(), Typeface.BOLD);
         frage.setTextSize(12);
 
         this.questionListe.addView(frage);
